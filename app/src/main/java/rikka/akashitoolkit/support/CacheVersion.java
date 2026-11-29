@@ -17,7 +17,7 @@ import rikka.akashitoolkit.staticdata.QuestList;
 public final class CacheVersion {
 
     /** 每次内置数据有结构性更新时 +1。 */
-    public static final int CACHE_VERSION = 9;
+    public static final int CACHE_VERSION = 10;
 
     private static final String KEY = "data_cache_version";
 
@@ -31,9 +31,19 @@ public final class CacheVersion {
             return;
         }
 
+        // 旧版本曾经写过的舰船/舰种/装备缓存会覆盖内置数据，一并清掉
+        String[] legacyFiles = {"Ship.json", "ShipType.json", "Equip.json", "Home.json",
+                "Home2.json", "Home3.json", "Event.json", "Event2.json"};
+
         File dir = new File(context.getFilesDir(), "json");
         int removed = 0;
         if (dir.isDirectory()) {
+            for (String name : legacyFiles) {
+                File legacy = new File(dir, name);
+                if (legacy.exists() && legacy.delete()) {
+                    removed++;
+                }
+            }
             File[] files = dir.listFiles();
             if (files != null) {
                 for (File file : files) {

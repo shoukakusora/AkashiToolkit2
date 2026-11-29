@@ -122,6 +122,8 @@ public class QuestSyncManager {
             }
         }
 
+        quests = mergeWithBundled(context, quests);
+
         JSONArray array = new JSONArray();
         for (int i = 0; i < quests.size(); i++) {
             JSONObject q = quests.get(i);
@@ -514,6 +516,50 @@ public class QuestSyncManager {
     }
 
     /** Merge split text values like equipment-slot + "+6". */
+
+    /**
+     * 以内置任务数据为基调：内置里已有的任务（含手动修正的奖励，如 F144）保持原样，
+     * 只把 wiki 上新出现、内置还没有的任务追加进来。
+     */
+    private static java.util.List<JSONObject> mergeWithBundled(
+            android.content.Context context, java.util.List<JSONObject> wikiQuests) {
+        java.util.List<JSONObject> merged = new java.util.ArrayList<>();
+        java.util.Map<String, JSONObject> bundledByCode = new java.util.HashMap<>();
+        try {
+            String json = rikka.akashitoolkit.sync.HomeRefreshHelper.readAsset(context, "Quest.json");
+            if (json != null) {
+                JSONArray bundled = new JSONArray(json);
+                for (int i = 0; i < bundled.length(); i++) {
+                    JSONObject item = bundled.optJSONObject(i);
+                    if (item != null) {
+                        bundledByCode.put(item.optString("code"), item);
+                    }
+                }
+            }
+        } catch (Exception e) {
+            org.json.JSONException ignored = null;
+        }
+
+        java.util.Set<String> used = new java.util.HashSet<>();
+        for (JSONObject quest : wikiQuests) {
+            String code = quest.optString("code");
+            JSONObject base = bundledByCode.get(code);
+            if (base != null) {
+                merged.add(base);
+                used.add(code);
+            } else {
+                merged.add(quest);
+                used.add(code);
+            }
+        }
+        for (String code : bundledByCode.keySet()) {
+            if (!used.contains(code)) {
+                merged.add(bundledByCode.get(code));
+            }
+        }
+        return merged;
+    }
+
     private static JSONArray mergeTextValues(JSONArray entries) {
         try {
             JSONArray out = new JSONArray();
