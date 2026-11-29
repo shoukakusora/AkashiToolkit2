@@ -454,7 +454,7 @@ public class ImagesActivity extends BaseActivity implements View.OnClickListener
                         public boolean onException(Exception e, GlideUrl model, Target<GlideDrawable> target, boolean isFirstResource) {
                             if (e != null) {
                                 e.printStackTrace();
-                                Toast.makeText(getContext(), e.getMessage(), Toast.LENGTH_SHORT).show();
+                                Toast.makeText(getContext(), rikka.akashitoolkit.support.NetworkError.friendly(e), Toast.LENGTH_SHORT).show();
                             }
 
                             ((ImagesActivity) getActivity()).setIsDownloaded(mPosition, false);

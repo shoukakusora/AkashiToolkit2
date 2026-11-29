@@ -137,8 +137,8 @@ public class AboutActivity extends BaseActivity {
                                             if (!isAdded() || getActivity() == null) {
                                                 return;
                                             }
-                                            syncQuest.setSummary("同步失败：" + e.getMessage());
-                                            Toast.makeText(getActivity(), "同步失败：" + e.getMessage(), Toast.LENGTH_LONG).show();
+                                            syncQuest.setSummary("同步失败：" + rikka.akashitoolkit.support.NetworkError.friendly(e));
+                                            Toast.makeText(getActivity(), "同步失败：" + rikka.akashitoolkit.support.NetworkError.friendly(e), Toast.LENGTH_LONG).show();
                                         }
                                     });
                                 }
@@ -193,8 +193,8 @@ public class AboutActivity extends BaseActivity {
                                             if (!isAdded() || getActivity() == null) {
                                                 return;
                                             }
-                                            syncExp.setSummary("同步失败：" + e.getMessage());
-                                            Toast.makeText(getActivity(), "同步失败：" + e.getMessage(), Toast.LENGTH_LONG).show();
+                                            syncExp.setSummary("同步失败：" + rikka.akashitoolkit.support.NetworkError.friendly(e));
+                                            Toast.makeText(getActivity(), "同步失败：" + rikka.akashitoolkit.support.NetworkError.friendly(e), Toast.LENGTH_LONG).show();
                                         }
                                     });
                                 }
@@ -339,7 +339,7 @@ public class AboutActivity extends BaseActivity {
                                 int count = rikka.akashitoolkit.sync.DataSyncManager.syncHome(context);
                                 message = "主页已刷新：" + count + " 条";
                             } catch (Exception e) {
-                                message = "刷新失败：" + e.getMessage();
+                                message = "刷新失败：" + rikka.akashitoolkit.support.NetworkError.friendly(e);
                             }
                             final String text = message;
                             if (getActivity() == null) {
@@ -380,7 +380,7 @@ public class AboutActivity extends BaseActivity {
                                 int count = rikka.akashitoolkit.sync.StatsSyncManager.syncDevelopment(context);
                                 message = "开发公式已刷新：" + count + " 条";
                             } catch (Exception e) {
-                                message = "刷新失败：" + e.getMessage();
+                                message = "刷新失败：" + rikka.akashitoolkit.support.NetworkError.friendly(e);
                             }
                             final String text = message;
                             if (getActivity() == null) {
@@ -428,7 +428,7 @@ public class AboutActivity extends BaseActivity {
                                     summary0 = "已是最新版本 v" + rikka.akashitoolkit.BuildConfig.VERSION_NAME;
                                 }
                             } catch (Exception e) {
-                                summary0 = "检查失败：" + e.getMessage();
+                                summary0 = "检查失败：" + rikka.akashitoolkit.support.NetworkError.friendly(e);
                             }
                             final String text = summary0;
                             if (getActivity() == null) {
@@ -474,7 +474,7 @@ public class AboutActivity extends BaseActivity {
                                 int count = rikka.akashitoolkit.sync.StatsSyncManager.syncConstruction(context);
                                 message = "建造公式已刷新：" + count + " 条";
                             } catch (Exception e) {
-                                message = "刷新失败：" + e.getMessage();
+                                message = "刷新失败：" + rikka.akashitoolkit.support.NetworkError.friendly(e);
                             }
                             final String text = message;
                             if (getActivity() == null) {
@@ -515,7 +515,7 @@ public class AboutActivity extends BaseActivity {
                                 int count = rikka.akashitoolkit.sync.StatsSyncManager.syncDrop(context);
                                 message = "掉落统计已刷新：" + count + " 个海域";
                             } catch (Exception e) {
-                                message = "刷新失败：" + e.getMessage();
+                                message = "刷新失败：" + rikka.akashitoolkit.support.NetworkError.friendly(e);
                             }
                             final String text = message;
                             if (getActivity() == null) {
@@ -556,7 +556,7 @@ public class AboutActivity extends BaseActivity {
                                 int count = rikka.akashitoolkit.sync.DataSyncManager.syncImprovement(context);
                                 message = "改修数据已刷新：" + count + " 件装备";
                             } catch (Exception e) {
-                                message = "刷新失败：" + e.getMessage();
+                                message = "刷新失败：" + rikka.akashitoolkit.support.NetworkError.friendly(e);
                             }
                             final String text = message;
                             if (getActivity() == null) {

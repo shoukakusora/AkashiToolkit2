@@ -362,7 +362,7 @@ public class ShipDetailActivity extends BaseItemDisplayActivity {
 
             @Override
             public void onFailure(Call<List<ShipVoice>> call, Throwable t) {
-                Toast.makeText(ShipDetailActivity.this, "get voice: " + t.getMessage(), Toast.LENGTH_SHORT).show();
+                Toast.makeText(ShipDetailActivity.this, "语音加载失败，请检查网络后重试", Toast.LENGTH_SHORT).show();
                 Log.d(TAG, t.getMessage());
             }
         });
