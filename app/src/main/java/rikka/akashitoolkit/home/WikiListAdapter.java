@@ -72,7 +72,7 @@ public class WikiListAdapter extends BaseRecyclerAdapter<WikiListAdapter.ViewHol
                 }
                 // 缩略图随 APK 内置（assets/homeimg），无需联网
                 url = rikka.akashitoolkit.support.ImageStore.resolve(
-                        mImage.getContext(), "homeimg", fileName + ".jpg");
+                        mImage.getContext(), rikka.akashitoolkit.support.ImageStore.DIR_HOME, fileName + ".jpg");
             }
             if (url != null) {
                 mImage.setVisibility(View.VISIBLE);

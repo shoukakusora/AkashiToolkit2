@@ -14,6 +14,7 @@ public class ImageStore {
     public static final String DIR_SHIP = "shipimg";
     public static final String DIR_EQUIP = "equipimg";
     public static final String DIR_MAP = "mapimg";
+    public static final String DIR_HOME = "homeimg";
 
     private ImageStore() {
     }

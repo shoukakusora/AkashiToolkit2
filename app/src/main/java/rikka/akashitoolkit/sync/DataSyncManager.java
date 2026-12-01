@@ -205,6 +205,9 @@ public class DataSyncManager {
         home.put("updates", updates);
         home.put("seasonal", seasonal);
 
+        // 首页横幅缩略图：thumb.php?f=<文件名>&width=800
+        HomeImageSync.sync(context, updates, seasonal, gameInfo);
+
         writeJson(context, "Home4.json", home.toString());
         HomeData.clear();
         return seasonal.length() + updates.length();

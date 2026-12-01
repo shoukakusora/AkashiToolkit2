@@ -7,6 +7,7 @@ import os
 import ssl
 import threading
 import urllib.error
+import urllib.parse
 import urllib.request
 
 from PIL import Image
@@ -26,7 +27,7 @@ stats = {"ok": 0, "fail": 0, "bytes": 0}
 
 def collect():
     names = []
-    for f in ("Home2.json", "Event2.json"):
+    for f in ("Home4.json", "Event3.json"):
         p = os.path.join(ASSETS, f)
         if not os.path.exists(p):
             continue
@@ -41,6 +42,14 @@ def collect():
 
 
 def fetch(name):
+    # 优先使用 wiki 的 thumb.php（800px），与 App 刷新逻辑一致
+    thumb = "https://zh.kcwiki.cn/thumb.php?f=%s&width=800" % urllib.parse.quote(name)
+    try:
+        with urllib.request.urlopen(
+                urllib.request.Request(thumb, headers=HDR), timeout=40, context=CTX) as r:
+            return r.read()
+    except Exception:
+        pass
     md5 = hashlib.md5(name.encode()).hexdigest()
     url = "https://upload.kcwiki.org/commons/%s/%s/%s" % (md5[0], md5[:2], name)
     with urllib.request.urlopen(urllib.request.Request(url, headers=HDR), timeout=40, context=CTX) as r:
