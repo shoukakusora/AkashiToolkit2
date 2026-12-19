@@ -40,14 +40,22 @@ public class ImageStore {
         if (enemy) {
             return "ShinkaiSeikan" + id + "Banner.jpg";
         }
-        // 舰娘缩略图统一使用 KanMusu<3位图鉴号>HDBanner（如八丈 384HDBanner）
-        String digits = wikiId == null ? "" : wikiId.replaceAll("\\D", "");
-        int no = 0;
-        try {
-            no = digits.isEmpty() ? 0 : Integer.parseInt(digits);
-        } catch (Exception ignored) {
+        // 舰娘缩略图：KanMusu<图鉴号>HDBanner，图鉴号保留字母后缀（如 083b / 254b）
+        String key = wikiId == null ? "" : wikiId.replaceAll("[^0-9A-Za-z]", "");
+        if (key.isEmpty()) {
+            key = "000";
+        } else if (Character.isDigit(key.charAt(0))) {
+            int end2 = 0;
+            while (end2 < key.length() && Character.isDigit(key.charAt(end2))) {
+                end2++;
+            }
+            String digits = key.substring(0, end2);
+            if (digits.length() < 3) {
+                digits = String.format("%03d", Integer.parseInt(digits));
+            }
+            key = digits + key.substring(end2);
         }
-        return String.format("KanMusu%03dHDBanner.jpg", no);
+        return "KanMusu" + key + "HDBanner.jpg";
     }
 
     public static String equipName(int equipId) {

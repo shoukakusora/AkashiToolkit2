@@ -44,12 +44,14 @@ def names_for(ship):
         return "ShinkaiSeikan%dBanner.jpg" % sid, [
             "ShinkaiSeikan%dBanner.png" % sid, "ShinkaiSeikan%d.png" % sid,
             "ShinkaiSeikan%dIllust.png" % sid, "ShinkaiSeikan%dHDBanner.png" % sid]
-    digits = re.sub(r"\D", "", str(ship.get("wiki_id") or ""))
-    no = int(digits or 0)
-    return "KanMusu%03dHDBanner.jpg" % no, [
-        "KanMusu%03dHDBanner.png" % no, "KanMusu%03dHDBanner.jpg" % no,
-        "KanMusu%03dBanner.png" % no, "KanMusu%03dBanner.jpg" % no,
-        "KanMusu%03dHDIllust.png" % no, "KanMusu%03dIllust.png" % no]
+    key = re.sub(r"[^0-9A-Za-z]", "", str(ship.get("wiki_id") or ""))
+    m = re.match(r"^(\d+)(.*)$", key)
+    if m:
+        key = ("%03d" % int(m.group(1))) + m.group(2)
+    return "KanMusu%sHDBanner.jpg" % key, [
+        "KanMusu%sHDBanner.png" % key, "KanMusu%sHDBanner.jpg" % key,
+        "KanMusu%sBanner.png" % key, "KanMusu%sBanner.jpg" % key,
+        "KanMusu%sHDIllust.png" % key, "KanMusu%sIllust.png" % key]
 
 
 def task(ship):
